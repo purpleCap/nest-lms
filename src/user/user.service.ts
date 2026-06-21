@@ -42,4 +42,19 @@ export class UserService {
 
         return user;
     }
+
+    async getUserById(userId: string) {
+        let user: UserDocument | null;
+        try {
+            user = await this.userModel.findById(userId, '-password, -__v');
+        } catch (err: unknown) {
+            throw new Error('Error while fetching user');
+        }
+
+        if (!user) {
+            throw new UnauthorizedException('Invalid credentials');
+        }
+
+        return user;
+    }
 }
