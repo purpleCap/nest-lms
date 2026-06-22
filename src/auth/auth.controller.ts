@@ -23,9 +23,8 @@ export class AuthController {
     @UseGuards(AuthGuard)
     @Get('profile')
     getProfile(@Request() request: Request) {  
-        const userId = request['user']?.sub;
+        const user = request['user'];
 
-        const user = this.userService.getUserById(userId);
         return user;
     }
 }
